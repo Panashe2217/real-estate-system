@@ -1,0 +1,108 @@
+﻿/* Updated index.css */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600;700&display=swap');
+
+/* Base body styles */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Montserrat', sans-serif;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* Background with mobile responsiveness */
+body {
+  background-image: url('./assets/properties/bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* Mobile background optimization */
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll; /* Better performance on mobile */
+    background-size: cover;
+    background-position: center center;
+  }
+  
+  /* Optional: Add an overlay for better text readability on mobile */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: -1;
+  }
+}
+
+/* For very small devices */
+@media (max-width: 480px) {
+  body {
+    background-size: cover;
+    background-position: center center;
+  }
+}
+
+/* Fade-up animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  opacity: 0;
+  animation: fadeUp 0.8s forwards;
+}
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hero {
+    min-height: 50vh;
+    padding: 3rem 1rem;
+  }
+  
+  .properties-container {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+  
+  .search-container {
+    margin: -2rem auto 2rem;
+    padding: 1.5rem;
+  }
+}
+
+/* Glass card effect */
+.glass-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* Mobile optimization for glass cards */
+@media (max-width: 768px) {
+  .glass-card {
+    padding: 1.5rem;
+    margin: 0 10px;
+    backdrop-filter: blur(5px); /* Reduce blur for mobile performance */
+  }
+}

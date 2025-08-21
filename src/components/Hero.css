@@ -1,0 +1,29 @@
+/* Hero.css */
+.hero {
+  background: linear-gradient(135deg, #44608b 0%, #56719d 100%);
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  color: #edeef1;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  color: #f2f4f7;
+  max-width: 600px;
+  margin: 0 auto;
+}

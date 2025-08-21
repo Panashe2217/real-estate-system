@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaDwell Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #4a6cf7;
+            --primary-dark: #3a57d5;
+            --secondary: #6c757d;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --info: #17a2b8;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --background: #f5f7f9;
+            --card-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            --sidebar-width: 250px;
+        }
+        
+        body {
+            background-color: var(--background);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Dashboard Layout */
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        
+        .logo {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        .logo span {
+            color: var(--warning);
+        }
+        
+        .menu-item {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .menu-item:hover, .menu-item.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid var(--warning);
+        }
+        
+        .menu-item i {
+            margin-right: 15px;
+            font-size: 18px;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .admin-header h1 {
+            color: var(--primary);
+            font-size: 28px;
+        }
+        
+        .logout-btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logout-btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .logout-btn i {
+            margin-right: 8px;
+        }
+        
+        /* Stats Overview */
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+        }
+        
+        .card h3 {
+            color: var(--secondary);
+            font-size: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .card h3 i {
+            margin-right: 10px;
+        }
+        
+        .card p {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        /* Management Sections */
+        .management-section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .management-section h2 {
+            color: var(--dark);
+            font-size: 24px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .management-section h2 i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+        
+        /* Forms */
+        .add-agent-form, .add-property-form {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: var(--light);
+            border-radius: 8px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .form-group {
+            flex: 1;
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .btn-submit {
+            background-color: var(--success);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .btn-submit:hover {
+            background-color: #218838;
+        }
+        
+        .btn-submit i {
+            margin-right: 8px;
+        }
+        
+        /* Tables */
+        .table-responsive {
+            overflow-x: auto;
+        }
+        
+        .styled-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .styled-table th {
+            background-color: var(--primary);
+            color: white;
+            text-align: left;
+            padding: 12px 15px;
+        }
+        
+        .styled-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .styled-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .styled-table tr:hover {
+            background-color: #f1f1f1;
+        }
+        
+        /* Badges */
+        .role-badge, .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .role-badge.admin {
+            background-color: rgba(220, 53, 69, 0.2);
+            color: var(--danger);
+        }
+        
+        .role-badge.agent {
+            background-color: rgba(23, 162, 184, 0.2);
+            color: var(--info);
+        }
+        
+        .role-badge.user {
+            background-color: rgba(40, 167, 69, 0.2);
+            color: var(--success);
+        }
+        
+        .status-badge.active {
+            background-color: rgba(40, 167, 69, 0.2);
+            color: var(--success);
+        }
+        
+        .status-badge.inactive {
+            background-color: rgba(108, 117, 125, 0.2);
+            color: var(--secondary);
+        }
+        
+        .status-badge.available {
+            background-color: rgba(40, 167, 69, 0.2);
+            color: var(--success);
+        }
+        
+        .status-badge.sold {
+            background-color: rgba(220, 53, 69, 0.2);
+            color: var(--danger);
+        }
+        
+        .status-badge.under-offer {
+            background-color: rgba(255, 193, 7, 0.2);
+            color: var(--warning);
+        }
+        
+        /* Buttons */
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .btn-edit, .btn-delete, .btn-warning, .btn-success, .btn-mark-viewed, .btn-reply {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .btn-edit {
+            background-color: var(--info);
+            color: white;
+        }
+        
+        .btn-delete {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .btn-warning {
+            background-color: var(--warning);
+            color: var(--dark);
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .btn-mark-viewed {
+            background-color: var(--info);
+            color: white;
+        }
+        
+        .btn-reply {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-edit i, .btn-delete i, .btn-warning i, .btn-success i, .btn-reply i {
+            margin-right: 5px;
+        }
+        
+        /* Property Thumbnail */
+        .property-thumbnail {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        
+        /* Inquiries */
+        .inquiries-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 20px;
+        }
+        
+        .inquiry-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            border-left: 4px solid var(--info);
+        }
+        
+        .inquiry-card.pending {
+            border-left-color: var(--warning);
+        }
+        
+        .inquiry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .inquiry-id {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .inquiry-property, .inquiry-user {
+            color: var(--secondary);
+            font-size: 14px;
+        }
+        
+        .inquiry-status {
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .inquiry-status.pending {
+            background-color: rgba(255, 193, 7, 0.2);
+            color: var(--warning);
+        }
+        
+        .inquiry-status.viewed {
+            background-color: rgba(23, 162, 184, 0.2);
+            color: var(--info);
+        }
+        
+        .inquiry-body {
+            margin-bottom: 15px;
+        }
+        
+        .inquiry-body p {
+            margin-bottom: 10px;
+        }
+        
+        .inquiry-body small {
+            color: var(--secondary);
+        }
+        
+        .inquiry-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 25px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--secondary);
+        }
+        
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .btn-cancel, .btn-confirm {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        .btn-cancel {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-confirm {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 70px;
+            }
+            
+            .sidebar .logo h1, .sidebar .menu-item span {
+                display: none;
+            }
+            
+            .sidebar .menu-item {
+                justify-content: center;
+            }
+            
+            .sidebar .menu-item i {
+                margin-right: 0;
+            }
+            
+            .main-content {
+                margin-left: 70px;
+            }
+            
+            .inquiries-list {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .admin-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logout-btn {
+                margin-top: 15px;
+            }
+            
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <h1>Nova<span>Dwell Real Estate</span></h1>
+            </div>
+            <a href="#" class="menu-item active">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#user-management" class="menu-item">
+                <i class="fas fa-users"></i>
+                <span>User Management</span>
+            </a>
+            <a href="#agent-management" class="menu-item">
+                <i class="fas fa-user-tie"></i>
+                <span>Agent Management</span>
+            </a>
+            <a href="#property-management" class="menu-item">
+                <i class="fas fa-home"></i>
+                <span>Property Management</span>
+            </a>
+            <a href="#inquiries" class="menu-item">
+                <i class="fas fa-envelope"></i>
+                <span>Inquiries</span>
+            </a>
+            <a href="#reviews" class="menu-item">
+                <i class="fas fa-star"></i>
+                <span>Reviews</span>
+            </a>
+<!-- Settings Section -->
+<section class="management-section" id="settings">
+    <h2 style="color: var(--dark); font-size: 22px; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #eee; display: flex; align-items: center;">
+        <i class="fas fa-cog" style="margin-right: 10px; color: var(--primary);"></i> System Settings
+    </h2>
+    
+    <div class="card" style="background: white; border-radius: 10px; padding: 20px; box-shadow: var(--card-shadow); text-align: left;">
+        <h3 style="color: var(--secondary); font-size: 16px; margin-bottom: 12px; display: flex; align-items: center;">
+            <i class="fas fa-info-circle" style="margin-right: 8px; font-size: 14px;"></i> Configuration Overview
+        </h3>
+        
+        <p style="color: var(--secondary); margin-bottom: 20px; line-height: 1.6; font-size: 14px;">
+            System settings and configuration options will be available here in a future update.
+        </p>
+        
+        <div style="margin-top: 20px; padding: 16px; background: var(--light); border-radius: 8px; border-left: 4px solid var(--info);">
+            <h4 style="color: var(--dark); font-size: 15px; margin-bottom: 12px; display: flex; align-items: center;">
+                <i class="fas fa-wrench" style="margin-right: 8px; font-size: 14px; color: var(--info);"></i> Planned Features:
+            </h4>
+            <ul style="margin-left: 20px; color: var(--dark); line-height: 1.6; font-size: 14px;">
+                <li style="margin-bottom: 6px;">System preferences and configuration</li>
+                <li style="margin-bottom: 6px;">Email notification settings</li>
+                <li style="margin-bottom: 6px;">User permission management</li>
+                <li style="margin-bottom: 6px;">Database backup and restore</li>
+                <li style="margin-bottom: 0;">Theme and appearance customization</li>
+            </ul>
+        </div>
+        
+        <div style="margin-top: 20px; padding: 16px; background: rgba(23, 162, 184, 0.1); border-radius: 8px; border-left: 4px solid var(--info);">
+            <h4 style="color: var(--dark); font-size: 15px; margin-bottom: 12px; display: flex; align-items: center;">
+                <i class="fas fa-shield-alt" style="margin-right: 8px; font-size: 14px; color: var(--info);"></i> Current System Status:
+            </h4>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 10px;">
+                <div style="padding: 10px; background: white; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); font-size: 13px;">
+                    <strong>Database:</strong> 
+                    <span style="color: var(--success); font-weight: 500;">✓ Connected</span>
+                </div>
+                <div style="padding: 10px; background: white; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); font-size: 13px;">
+                    <strong>Session:</strong> 
+                    <span style="color: var(--success); font-weight: 500;">✓ Active</span>
+                </div>
+                <div style="padding: 10px; background: white; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); font-size: 13px;">
+                    <strong>Admin Role:</strong> 
+                    <span style="color: var(--success); font-weight: 500;">✓ Verified</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+            
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="admin-header">
+                <h1><i class="fas fa-user-shield"></i> Welcome Admin {{ session.user_email }}!</h1>
+                <a href="{{ url_for('main.logout') }}" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </header>
+
+            <!-- Dashboard Summary Cards -->
+            <section class="summary-cards">
+                <div class="card">
+                    <h3><i class="fas fa-users"></i> Total Users</h3>
+                    <p>{{ user_count }}</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-home"></i> Total Properties</h3>
+                    <p>{{ property_count }}</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-question-circle"></i> Pending Inquiries</h3>
+                    <p>{{ pending_inquiries_count }}</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-star"></i> Total Reviews</h3>
+                    <p>{{ reviews_count }}</p>
+                </div>
+            </section>
+
+            <!-- User Management Section -->
+            <section class="management-section" id="user-management">
+                <h2><i class="fas fa-user-cog"></i> User Management</h2>
+                <div class="table-responsive">
+                    <table class="styled-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in users %}
+                            <tr>
+                                <td>{{ user[0] }}</td>
+                                <td>{{ user[1] }}</td>
+                                <td>
+                                    <span class="role-badge {{ user[2] }}">{{ user[2] }}</span>
+                                </td>
+                                <td class="actions">
+                                    <button class="btn-edit" onclick="showEditModal({{ user[0] }})">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <button class="btn-delete" onclick="confirmDelete('user', {{ user[0] }})">
+                                        <i class="fas fa-trash-alt"></i> Delete
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Agent Management Section -->
+            <section class="management-section" id="agent-management">
+                <h2><i class="fas fa-user-tie"></i> Agent Management</h2>
+                
+                <!-- Add Agent Form -->
+                <div class="card add-agent-form">
+                    <h3><i class="fas fa-user-plus"></i> Register New Agent</h3>
+                    <form id="agentForm" action="{{ url_for('main.register_agent') }}" method="POST">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="agent_username">Username:</label>
+                                <input type="text" id="agent_username" name="username" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="agent_email">Email:</label>
+                                <input type="email" id="agent_email" name="email" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="agent_password">Password:</label>
+                                <input type="password" id="agent_password" name="password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="agent_confirm">Confirm Password:</label>
+                                <input type="password" id="agent_confirm" name="confirm" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-user-plus"></i> Register Agent
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Agents Table -->
+                <div class="table-responsive">
+                    <table class="styled-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+{% for agent in agents %}
+<tr>
+    <td>{{ agent[0] }}</td>          <!-- ID -->
+    <td>{{ agent[1] }}</td>          <!-- Email -->
+    <td>
+        <span class="status-badge {% if agent[2] %}active{% else %}inactive{% endif %}">
+            {% if agent[2] %}Active{% else %}Inactive{% endif %}
+        </span>
+    </td>
+    <td class="actions">
+        <a href="{{ url_for('main.edit_agent', agent_id=agent[0]) }}" class="btn-edit" style="display: inline-block; text-decoration: none;">
+    <i class="fas fa-edit"></i> Edit
+</a>
+
+{% if agent[2] %}
+<a href="{{ url_for('main.toggle_agent', agent_id=agent[0], status=0) }}" class="btn-warning" 
+   onclick="return confirm('Deactivate this agent?')" style="display: inline-block; text-decoration: none;">
+    <i class="fas fa-user-slash"></i> Deactivate
+</a>
+{% else %}
+<a href="{{ url_for('main.toggle_agent', agent_id=agent[0], status=1) }}" class="btn-success" 
+   onclick="return confirm('Activate this agent?')" style="display: inline-block; text-decoration: none;">
+    <i class="fas fa-user-check"></i> Activate
+</a>
+{% endif %}
+    </td>
+</tr>
+{% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Property Management Section -->
+            <section class="management-section" id="property-management">
+                <h2><i class="fas fa-home"></i> Property Management</h2>
+                
+                <!-- Add Property Form -->
+                <div class="card add-property-form">
+                    <h3><i class="fas fa-plus-circle"></i> Add New Property</h3>
+                    <form id="propertyForm" action="{{ url_for('main.add_property') }}" method="POST" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label for="title">Title:</label>
+                            <input type="text" id="title" name="title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="description">Description:</label>
+                            <textarea id="description" name="description" rows="3"></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="price">Price ($):</label>
+                                <input type="number" step="0.01" id="price" name="price" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="status">Status:</label>
+                                <select id="status" name="status">
+                                    <option value="Available">Available</option>
+                                    <option value="Under Offer">Under Offer</option>
+                                    <option value="Sold">Sold</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="image">Property Image:</label>
+                            <input type="file" id="image" name="image" accept="image/*">
+                        </div>
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-save"></i> Add Property
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Properties Table -->
+                <div class="table-responsive">
+                    <table class="styled-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Image</th>
+                                <th>Title</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for property in properties %}
+<tr>
+    <td>{{ property[0] }}</td>
+    <td>
+        <img src="{{ url_for('main.property_images', filename=property[10]) }}" 
+             alt="{{ property[1] }}" 
+             class="property-thumbnail">
+    </td>
+    <td>{{ property[1] }}</td>
+    <td>${{ "{:,.2f}".format(property[3]) }}</td>
+    <td>
+        <span class="status-badge {{ property[4].lower().replace(' ', '-') }}">
+            {{ property[4] }}
+        </span>
+    </td>
+    <td>
+        {% if property[5] %}
+            {{ property[5] }}
+        {% else %}
+            Unassigned
+        {% endif %}
+    </td>
+    <td class="actions">
+        <button class="btn-edit" onclick="editProperty({{ property[0] }})">
+            <i class="fas fa-edit"></i> Edit
+        </button>
+        <button class="btn-delete" onclick="confirmDelete('property', {{ property[0] }})">
+            <i class="fas fa-trash-alt"></i> Delete
+        </button>
+    </td>
+</tr>
+{% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Inquiries Section -->
+            <section class="management-section" id="inquiries">
+                <h2><i class="fas fa-envelope"></i> Recent Inquiries</h2>
+                <div class="inquiries-list">
+                    {% for inquiry in inquiries %}
+                    <div class="inquiry-card {% if inquiry[4] == 'Pending' %}pending{% endif %}">
+                        <div class="inquiry-header">
+                            <span class="inquiry-id">#{{ inquiry[0] }}</span>
+                            <span class="inquiry-property">Property: {{ inquiry[2] if inquiry[2] else 'Unknown' }}</span>
+                            <span class="inquiry-user">From: {{ inquiry[1] if inquiry[1] else 'Unknown' }}</span>
+                            <span class="inquiry-status {{ inquiry[4].lower() if inquiry[4] else 'pending' }}">{{ inquiry[4] if inquiry[4] else 'Pending' }}</span>
+                        </div>
+                        <div class="inquiry-body">
+                            <p>{{ inquiry[3] if inquiry[3] else 'No message' }}</p>
+                            <small>
+                                {% if inquiry[5] %}
+                                    {% if inquiry[5] is string %}
+                                        {{ inquiry[5][:16] }}  {# Display first 16 chars if it's a string #}
+                                    {% else %}
+                                        {{ inquiry[5].strftime('%Y-%m-%d %H:%M') }}  {# Use strftime if it's a datetime object #}
+                                    {% endif %}
+                                {% else %}
+                                    Date not available
+                                {% endif %}
+                            </small>
+                        </div>
+                        <div class="inquiry-actions">
+                           {% if inquiry[4] == 'Pending' or not inquiry[4] %}
+<a href="{{ url_for('main.mark_inquiry', inquiry_id=inquiry[0], status='Viewed') }}" 
+   class="btn-mark-viewed" 
+   onclick="return confirm('Mark this inquiry as viewed?')">
+    Mark as Viewed
+</a>
+{% endif %}
+<button class="btn-reply" onclick="replyToInquiry({{ inquiry[0] }})">
+    <i class="fas fa-reply"></i> Reply
+</button>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+            <!-- Reviews Section -->
+<section class="management-section" id="reviews">
+    <h2><i class="fas fa-star"></i> Recent Reviews</h2>
+    <div class="table-responsive">
+        <table class="styled-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Property</th>
+                    <th>User</th>
+                    <th>Rating</th>
+                    <th>Comment</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for review in reviews %}
+                <tr>
+                    <td>{{ review[0] }}</td>
+                    <td>{{ review[8] if review[8] else 'Unknown' }}</td>  <!-- Property title -->
+                    <td>{{ review[9] if review[9] else 'Unknown' }}</td>  <!-- User email -->
+                    <td>
+                        {% for i in range(review[3]) %}★{% endfor %}  <!-- Rating -->
+                    </td>
+                    <td>{{ review[4] if review[4] else 'No comment' }}</td>  <!-- Comment -->
+                    <td>
+                        {% if review[5] %}
+                            {% if review[5] is string %}
+                                {{ review[5][:10] }}
+                            {% else %}
+                                {{ review[5].strftime('%Y-%m-%d') }}
+                            {% endif %}
+                        {% else %}
+                            Unknown
+                        {% endif %}
+                    </td>
+                    <td class="actions">
+                        <button class="btn-delete" onclick="confirmDelete('review', {{ review[0] }})">
+                            <i class="fas fa-trash-alt"></i> Delete
+                        </button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+        </div>
+    </div>
+
+    <!-- Edit User Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3>Edit User</h3>
+            <form id="editUserForm">
+                <input type="hidden" id="editUserId" name="user_id">
+                <div class="form-group">
+                    <label for="editEmail">Email:</label>
+                    <input type="email" id="editEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="editRole">Role:</label>
+                    <select id="editRole" name="role">
+                        <option value="admin">Admin</option>
+                        <option value="agent">Agent</option>
+                        <option value="user">User</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <h3 id="confirmTitle">Confirm Deletion</h3>
+            <p id="confirmMessage">Are you sure you want to delete this item?</p>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+                <button class="btn-confirm" onclick="proceedWithDelete()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+// Global variables for modal operations
+let currentItemId = null;
+let currentItemType = null;
+
+// Debug functions
+console.log("Admin dashboard JavaScript loaded");
+
+function testFunctions() {
+    console.log("Testing functions...");
+    console.log("editProperty available:", typeof editProperty);
+    console.log("editAgent available:", typeof editAgent);
+    console.log("redirectToggleAgent available:", typeof redirectToggleAgent);
+    console.log("confirmDelete available:", typeof confirmDelete);
+}
+
+// Modal functions
+function showEditModal(userId) {
+    window.location.href = `/admin/edit_user/${userId}`;
+}
+
+function editProperty(propertyId) {
+    console.log("Edit property clicked:", propertyId);
+    window.location.href = '/admin/edit_property/' + propertyId;
+}
+
+function editAgent(agentId) {
+    console.log("Edit agent clicked:", agentId);
+    window.location.href = '/admin/edit_agent/' + agentId;
+}
+
+function redirectToggleAgent(agentId, status) {
+    console.log("Toggle agent clicked:", agentId, status);
+    const action = status ? 'activate' : 'deactivate';
+    if (confirm('Are you sure you want to ' + action + ' this agent?')) {
+        window.location.href = '/admin/toggle_agent/' + agentId + '/' + (status ? 1 : 0);
+    }
+}
+
+function confirmDelete(type, id) {
+    console.log("Delete clicked:", type, id);
+    currentItemType = type;
+    currentItemId = id;
+    document.getElementById('confirmTitle').textContent = `Delete ${type.charAt(0).toUpperCase() + type.slice(1)}`;
+    document.getElementById('confirmMessage').textContent = `Are you sure you want to delete this ${type}?`;
+    document.getElementById('confirmModal').style.display = 'block';
+}
+
+function proceedWithDelete() {
+    if (currentItemType && currentItemId) {
+        window.location.href = `/admin/delete_${currentItemType}/${currentItemId}`;
+    }
+    closeModal();
+}
+
+function closeModal() {
+    document.querySelectorAll('.modal').forEach(modal => {
+        modal.style.display = 'none';
+    });
+}
+
+// Form submission handlers
+document.addEventListener('DOMContentLoaded', function() {
+    testFunctions();
+    
+    const agentForm = document.getElementById('agentForm');
+    if (agentForm) {
+        agentForm.addEventListener('submit', function(e) {
+            const submitBtn = this.querySelector('button[type="submit"]');
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Registering...';
+            submitBtn.disabled = true;
+        });
+    }
+    
+    const propertyForm = document.getElementById('propertyForm');
+    if (propertyForm) {
+        propertyForm.addEventListener('submit', function(e) {
+            const submitBtn = this.querySelector('button[type="submit"]');
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Adding...';
+            submitBtn.disabled = true;
+        });
+    }
+    
+    // Sidebar navigation
+    document.querySelectorAll('.menu-item').forEach(item => {
+        item.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if (targetId && targetId !== '#') {
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 20,
+                        behavior: 'smooth'
+                    });
+                }
+            }
+        });
+    });
+});
+
+// Close modal when clicking outside
+window.onclick = function(event) {
+    if (event.target.className === 'modal') {
+        closeModal();
+    }
+};
+
+// Mark inquiry function
+function markInquiry(inquiryId, status) {
+    console.log("Mark inquiry:", inquiryId, status);
+    if (confirm(`Mark this inquiry as ${status.toLowerCase()}?`)) {
+        window.location.href = `/admin/mark_inquiry/${inquiryId}/${status}`;
+    }
+}
+
+// Reply to inquiry function
+function replyToInquiry(inquiryId) {
+    console.log("Reply to inquiry:", inquiryId);
+    alert("Reply functionality would open a email compose window for inquiry #" + inquiryId);
+}
+</script>
+</body>
+</html>
